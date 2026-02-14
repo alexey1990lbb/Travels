@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Поездки{% endblock %}
+{% block content %}
+<h1>Поездки</h1>
+{% if user.is_authenticated %}
+    <a href="{% url 'travel_create' %}">Добавить поездку</a>
+    {% for travel in travels %}
+        <div>
+            <a href="{% url 'travel_details' travel.id %}">{{ travel.name_place }}</a>
+        </div>
+    {% endfor %}
+{% else %}
+    <span>Что бы просмотреть ваши поездки <a href="{% url 'register' %}">зарегистрируйтесь</a> или <a href="{% url 'login' %}">войдите</a>.</span>
+{% endif %}
+{% endblock %}

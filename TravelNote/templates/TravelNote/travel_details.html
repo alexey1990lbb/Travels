@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}{{ travel.name_place }}{% endblock %}
+{% block content %}
+<div>
+    <h2>{{ travel.name_place }}</h2>
+    <p>{{ travel.country }}</p>
+    <p>{{ travel.date_trip }}</p>
+    <p>{{ travel.description }}</p>
+    <p>{{ travel.photo }}</p>
+    <small>Опубликован {{ travel.created_at }}</small>
+</div>
+{% if travel.author == user %}
+    {% if delete_confirm %}
+        <div>
+            <p>Вы уверены?</p>
+            <form method="post" action="{% url 'travel_delete' travel.id %}">
+                {% csrf_token %}
+                <button type="submit" name="confirm_delete">Да, удалить!</button>
+                <button type="submit">Отмена</button>
+            </form>
+        </div>
+    {% endif %}
+    <a href="{% url 'travel_edit' travel.id %}">Редактировать</a>
+    <a href="{% url 'travel_delete' travel.id %}">Удалить</a>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Добавить поездку{% endblock %}
+{% block content %}
+<h1>Добавить поездку</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form }}
+    <button type="submit">Добавить</button>
+</form>
+<a href="{% url 'travel_list' %}">Отмена</a>
+{% endblock %}
