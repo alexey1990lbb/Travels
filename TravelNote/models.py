@@ -7,5 +7,5 @@ class Travel(models.Model):
     country = models.CharField(max_length=100)
     date_trip = models.DateTimeField()
     description = models.TextField()
-    photo = models.ImageField(upload_to='photos', blank=True, null=True)
+    photo = models.ImageField(upload_to='photos')
     created_at = models.DateTimeField(auto_now_add=True)

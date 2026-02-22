@@ -1,15 +1,24 @@
 {% extends 'base.html' %}
 {% block title %}Поездки{% endblock %}
 {% block content %}
-<h1>Поездки</h1>
+<div class="max-w-md mx-auto mt-12">
+    <div class="bg-orange-500/25 p-10 rounded-[1rem] border border-zinc-400 shadow-2xl">
 {% if user.is_authenticated %}
-    <a href="{% url 'travel_create' %}">Добавить поездку</a>
+        <div class="text-center mb-2">
+    <a href="{% url 'travel_create' %}" class="m-3 w-full bg-orange-500/40 hover:bg-orange-400 text-zinc-700 font-black p-4 rounded-4xl transition-all shadow-lg shadow-orange-500/20 cursor-pointer">Добавить поездку</a>
     {% for travel in travels %}
-        <div>
-            <a href="{% url 'travel_details' travel.id %}">{{ travel.name_place }}</a>
+        </div>
+        <br>
+        <div class="text-center mb-2 flex items-center justify-center"><br>
+            <img src="{{ travel.photo.url }}" alt="" class="w-20 20 rounded-lg object-cover border border-zinc-700">
+            <a href="{% url 'travel_details' travel.id %}" class="m-3 w-full bg-red-500/40 hover:bg-red-400 text-zinc-700 font-black p-4 rounded-4xl transition-all shadow-lg shadow-orange-500/20 cursor-pointer">{{ travel.name_place }}</a>
         </div>
     {% endfor %}
 {% else %}
-    <span>Что бы просмотреть ваши поездки <a href="{% url 'register' %}">зарегистрируйтесь</a> или <a href="{% url 'login' %}">войдите</a>.</span>
+        <div class="text-zinc-300 text-center">
+    <span>Что бы просмотреть ваши поездки <a href="{% url 'register' %}" class="text-sky-300/70">зарегистрируйтесь</a> или <a href="{% url 'login' %}" class="text-sky-300/70">войдите</a>.</span>
+        </div>
 {% endif %}
 {% endblock %}
+    </div>
+</div>

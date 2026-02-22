@@ -1,17 +1,32 @@
 {% extends 'base.html' %}
 {% block title %}Регистрация{% endblock %}
 {% block content %}
-{% if message %}
+<div class="max-w-md mx-auto mt-12">
+    <div class="bg-orange-500/25 p-10 rounded-[3rem] border border-zinc-400 shadow-2xl">
+{% if messages %}
     {% for message in messages %}
         <div>
             {{ message }}
         </div>
     {% endfor %}
 {% endif %}
-<h1>Регистрация</h1>
-<form method="post">
+<h1 class="text-zinc-300 text-center mb-4">Регистрация</h1>
+<form method="post" class="flex flex-col gap-4">
     {% csrf_token %}
-    {{ form }}
-    <button type="submit">Регистрация</button>
+    <div class="space-y-4">
+<!--        {{ form }}-->
+        <div>Логин: {{ form.username }}</div>
+        <div>Email: {{ form.email }}</div>
+        <div>Пароль: {{ form.password1 }}</div>
+        <div>Подтверждение: {{ form.password2 }}</div>
+    </div>
+    <button type="submit" class="mt-2 w-full bg-orange-500/40 hover:bg-orange-400 text-zinc-700 font-black py-2 rounded-4xl transition-all shadow-lg shadow-orange-500/20 cursor-pointer">Регистрация</button>
 </form>
+        <div class="text-zinc-600 text-center mb-2">
+            <span class="text-white">Уже есть аккаунт?
+                <a href="{% url 'login' %}" class="text-sky-300/70">Войти</a>
+            </span>
+        </div>
+    </div>
+</div>
 {% endblock %}

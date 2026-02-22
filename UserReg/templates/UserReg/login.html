@@ -1,10 +1,30 @@
 {% extends 'base.html' %}
 {% block title %}Авторизация{% endblock %}
 {% block content %}
-<h1>Вход в учетную запись</h1>
-<form method="post">
+<div class="max-w-md mx-auto mt-12">
+    <div class="bg-orange-500/25 p-10 rounded-[3rem] border border-zinc-400 shadow-2xl">
+<h1 class="text-zinc-300 text-center mb-4">Вход в учетную запись</h1>
+        {% if messages %}
+            {% for message in messages %}
+                <div>
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+<form method="post" class="flex flex-col gap-4">
     {% csrf_token %}
+    <div class="space-y-4">
     {{ form }}
-    <button type="submit">Войти</button>
+    </div>
+        <div>
+    <button type="submit" class="mt-2 w-full bg-orange-500/40 hover:bg-orange-400 text-zinc-700 font-black py-2 rounded-4xl transition-all shadow-lg shadow-orange-500/20 cursor-pointer">Войти</button>
+        </div>
 </form>
+        <div class="text-zinc-800 text-center mb-2">
+            <span class="text-white">Еще нет аккаунта?
+                <a href="{% url 'register' %}" class="text-sky-300/70">Зарегистрироваться</a>
+            </span>
+        </div>
+    </div>
+</div>
 {% endblock %}

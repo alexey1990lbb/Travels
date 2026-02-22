@@ -2,25 +2,52 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>{% block title %}{% endblock %}</title>
+    <title>{% block title %}{% endblock %} | TRAVEL</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <style>
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: rgba(191, 191, 191, 0.5);
+    border: 1px solid #f2b655;
+    border-radius: 12px;
+    color: black;
+    margin-top: 8px;
+    margin-bottom: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input:focus, textarea:focus {
+    border-color: red;
+}
+
+label {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: #94a3b8;
+}
+    </style>
 </head>
-<body>
-<nav>
-    <div>
-        <div>
-            <a href="{% url 'travel_list' %}">Поездки</a>
+<body class="bg-zinc-600 text-zinc-200 min-h-screen font-sans selection:bg-orange-400/20">
+<nav class="sticky top-0 z-50 border-b border-zinc-800 bg-zinc-900/80 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+        <span class="text-zinc-300 ml-1">TRAVELS</span>
+        <div class="flex items-center text-sm font-medium">
+            <a href="{% url 'travel_list' %}" class="m-2 bg-orange-500/70 hover:bg-orange-400 text-zinc-700 font-black p-2 rounded-2xl transition-all shadow-lg shadow-orange-500/20 cursor-pointer">Поездки</a>
             {% if user.is_authenticated %}
             <form method="post" action="{% url 'logout' %}">
             {% csrf_token %}
-            <button type="submit">Выйти</button>
+            <button type="submit" class="m-2 bg-red-500/70 hover:bg-red-400 text-zinc-700 font-black p-2 rounded-2xl transition-all shadow-lg shadow-red-500/20 cursor-pointer">Выйти</button>
             </form>
             {% else %}
-            <a href="{% url 'register' %}">Регистрация</a>
-            <a href="{% url 'login' %}">Войти</a>
+            <a href="{% url 'register' %}" class="m-2 bg-orange-500/70 hover:bg-orange-400 text-zinc-700 font-black p-2 rounded-2xl transition-all shadow-lg shadow-orange-500/20 cursor-pointer">Регистрация</a>
+            <a href="{% url 'login' %}" class="m-2 bg-orange-500/70 hover:bg-orange-400 text-zinc-700 font-black p-2 rounded-2xl transition-all shadow-lg shadow-orange-500/20 cursor-pointer">Войти</a>
             {% endif %}
         </div>
     </div>
 </nav>
-<main>{% block content %}{% endblock %}</main>
+<main class="max-w-5xl mx-auto px-4 py-8">{% block content %}{% endblock %}</main>
 </body>
 </html>
